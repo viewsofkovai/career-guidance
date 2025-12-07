@@ -1,0 +1,907 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Career Guidance Enrollment - ViewsofKovai</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            padding: 20px;
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            background: white;
+            padding: 40px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.2);
+            border-radius: 12px;
+        }
+
+        .header {
+            text-align: center;
+            border-bottom: 3px solid #e91e63;
+            padding-bottom: 20px;
+            margin-bottom: 30px;
+        }
+
+        .header h1 {
+            color: #e91e63;
+            font-size: 28px;
+            margin-bottom: 10px;
+        }
+
+        .header h2 {
+            color: #555;
+            font-size: 20px;
+            font-weight: normal;
+            margin-bottom: 15px;
+        }
+
+        .progress-bar {
+            background: #e0e0e0;
+            height: 8px;
+            border-radius: 10px;
+            margin: 20px 0;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            background: linear-gradient(90deg, #e91e63, #ff6090);
+            height: 100%;
+            width: 0%;
+            transition: width 0.3s ease;
+        }
+
+        .step-indicator {
+            text-align: center;
+            color: #666;
+            font-size: 14px;
+            margin-bottom: 20px;
+        }
+
+        .form-section {
+            display: none;
+        }
+
+        .form-section.active {
+            display: block;
+            animation: fadeIn 0.5s;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .section-title {
+            color: #e91e63;
+            font-size: 22px;
+            font-weight: bold;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid #f8bbd0;
+        }
+
+        .form-group {
+            margin-bottom: 25px;
+        }
+
+        .form-group label {
+            display: block;
+            font-weight: bold;
+            margin-bottom: 8px;
+            color: #555;
+        }
+
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #e0e0e0;
+            border-radius: 6px;
+            font-size: 16px;
+            font-family: inherit;
+            transition: border-color 0.3s;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: #e91e63;
+        }
+
+        .form-group textarea {
+            resize: vertical;
+            min-height: 100px;
+        }
+
+        .required {
+            color: #f44336;
+        }
+
+        .signature-pad-container {
+            margin: 15px 0;
+            border: 2px solid #e91e63;
+            border-radius: 8px;
+            background: white;
+            padding: 15px;
+        }
+
+        .signature-pad {
+            border: 2px dashed #ccc;
+            cursor: crosshair;
+            display: block;
+            width: 100%;
+            height: 180px;
+            background: #fafafa;
+            border-radius: 4px;
+        }
+
+        .signature-buttons {
+            margin-top: 10px;
+            display: flex;
+            gap: 10px;
+        }
+
+        .sig-btn {
+            padding: 10px 20px;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 14px;
+            font-weight: bold;
+            transition: all 0.3s;
+        }
+
+        .clear-btn {
+            background: #ff5252;
+            color: white;
+        }
+
+        .clear-btn:hover {
+            background: #d32f2f;
+        }
+
+        .info-box {
+            background: #e3f2fd;
+            padding: 15px;
+            border-radius: 8px;
+            margin: 20px 0;
+            border-left: 4px solid #2196f3;
+        }
+
+        .price-highlight {
+            background: #fff3e0;
+            padding: 20px;
+            border-radius: 8px;
+            text-align: center;
+            margin: 20px 0;
+            border: 2px solid #ff9800;
+        }
+
+        .price-highlight .price {
+            font-size: 36px;
+            color: #2e7d32;
+            font-weight: bold;
+        }
+
+        .checkbox-group {
+            margin: 20px 0;
+        }
+
+        .checkbox-label {
+            display: flex;
+            align-items: start;
+            gap: 10px;
+            margin: 10px 0;
+            cursor: pointer;
+        }
+
+        .checkbox-label input[type="checkbox"] {
+            width: 20px;
+            height: 20px;
+            cursor: pointer;
+            margin-top: 2px;
+        }
+
+        .btn-group {
+            display: flex;
+            gap: 15px;
+            margin-top: 30px;
+        }
+
+        .btn {
+            flex: 1;
+            padding: 15px 30px;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #e91e63, #c2185b);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: linear-gradient(135deg, #c2185b, #880e4f);
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(233, 30, 99, 0.3);
+        }
+
+        .btn-secondary {
+            background: #757575;
+            color: white;
+        }
+
+        .btn-secondary:hover {
+            background: #616161;
+        }
+
+        .btn:disabled {
+            background: #ccc;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        .success-message {
+            text-align: center;
+            padding: 40px;
+        }
+
+        .success-message h2 {
+            color: #4caf50;
+            font-size: 32px;
+            margin-bottom: 20px;
+        }
+
+        .success-icon {
+            font-size: 80px;
+            color: #4caf50;
+            margin-bottom: 20px;
+        }
+
+        .enrollment-details {
+            background: #f5f5f5;
+            padding: 20px;
+            border-radius: 8px;
+            margin: 20px 0;
+            text-align: left;
+        }
+
+        .enrollment-details p {
+            margin: 10px 0;
+            font-size: 16px;
+        }
+
+        .download-btn {
+            background: #2196f3;
+            color: white;
+            padding: 15px 30px;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            margin-top: 20px;
+        }
+
+        .download-btn:hover {
+            background: #1976d2;
+        }
+
+        .tnc-scroll {
+            max-height: 400px;
+            overflow-y: auto;
+            background: #fafafa;
+            padding: 20px;
+            border-radius: 8px;
+            border: 1px solid #e0e0e0;
+            margin: 20px 0;
+        }
+
+        .tnc-section {
+            margin-bottom: 20px;
+        }
+
+        .tnc-section h3 {
+            color: #e91e63;
+            font-size: 18px;
+            margin-bottom: 10px;
+        }
+
+        .tnc-section ul {
+            margin-left: 20px;
+        }
+
+        .tnc-section li {
+            margin: 8px 0;
+        }
+
+        .alert {
+            padding: 15px;
+            border-radius: 8px;
+            margin: 15px 0;
+        }
+
+        .alert-error {
+            background: #ffebee;
+            border-left: 4px solid #f44336;
+            color: #c62828;
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                padding: 20px;
+            }
+            .header h1 {
+                font-size: 22px;
+            }
+            .btn-group {
+                flex-direction: column;
+            }
+            .price-highlight .price {
+                font-size: 28px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🎯 Career Guidance Enrollment</h1>
+            <h2>ViewsofKovai</h2>
+        </div>
+
+        <div class="progress-bar">
+            <div class="progress-fill" id="progressBar"></div>
+        </div>
+        <div class="step-indicator" id="stepIndicator">Step 1 of 4</div>
+
+        <!-- Step 1: Personal Information -->
+        <div class="form-section active" id="step1">
+            <div class="section-title">📋 Personal Information</div>
+            
+            <div class="price-highlight">
+                <p style="font-size: 18px; margin-bottom: 10px;">Service Fee</p>
+                <p class="price">₹699</p>
+                <p style="color: #666; margin-top: 10px;">45 Days Career Guidance Program</p>
+            </div>
+
+            <div class="form-group">
+                <label>Full Name <span class="required">*</span></label>
+                <input type="text" id="fullName" placeholder="Enter your full name" required>
+            </div>
+
+            <div class="form-group">
+                <label>Email Address <span class="required">*</span></label>
+                <input type="email" id="email" placeholder="your.email@example.com" required>
+            </div>
+
+            <div class="form-group">
+                <label>Phone Number <span class="required">*</span></label>
+                <input type="tel" id="phone" placeholder="+91 XXXXX XXXXX" required>
+            </div>
+
+            <div class="form-group">
+                <label>Current Location <span class="required">*</span></label>
+                <input type="text" id="location" placeholder="City, Tamil Nadu" required>
+            </div>
+
+            <div class="form-group">
+                <label>Qualification <span class="required">*</span></label>
+                <select id="qualification" required>
+                    <option value="">Select your qualification</option>
+                    <option value="10th">10th Standard</option>
+                    <option value="12th">12th Standard</option>
+                    <option value="Diploma">Diploma</option>
+                    <option value="UG">Undergraduate (UG)</option>
+                    <option value="PG">Postgraduate (PG)</option>
+                    <option value="Other">Other</option>
+                </select>
+            </div>
+
+            <div class="btn-group">
+                <button class="btn btn-primary" onclick="nextStep(1)">Next →</button>
+            </div>
+        </div>
+
+        <!-- Step 2: Career Details -->
+        <div class="form-section" id="step2">
+            <div class="section-title">💼 Career Details</div>
+
+            <div class="form-group">
+                <label>Current Employment Status <span class="required">*</span></label>
+                <select id="employmentStatus" required>
+                    <option value="">Select status</option>
+                    <option value="Student">Student</option>
+                    <option value="Fresher">Fresher (Looking for first job)</option>
+                    <option value="Employed">Currently Employed</option>
+                    <option value="Unemployed">Unemployed (Looking for job)</option>
+                    <option value="Career Break">Career Break</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label>Field of Interest <span class="required">*</span></label>
+                <input type="text" id="fieldOfInterest" placeholder="e.g., IT, Marketing, Finance, Healthcare" required>
+            </div>
+
+            <div class="form-group">
+                <label>Career Goals (What do you want to achieve?) <span class="required">*</span></label>
+                <textarea id="careerGoals" placeholder="Describe your career aspirations, goals, and what you hope to achieve through this guidance program..." required></textarea>
+            </div>
+
+            <div class="info-box">
+                <strong>💡 What You'll Get:</strong>
+                <ul style="margin-top: 10px; margin-left: 20px;">
+                    <li>One-on-one career consultation sessions</li>
+                    <li>Resume review and optimization</li>
+                    <li>Interview preparation guidance</li>
+                    <li>Job search strategies</li>
+                    <li>Access to exclusive job opportunities</li>
+                </ul>
+            </div>
+
+            <div class="btn-group">
+                <button class="btn btn-secondary" onclick="prevStep(2)">← Back</button>
+                <button class="btn btn-primary" onclick="nextStep(2)">Next →</button>
+            </div>
+        </div>
+
+        <!-- Step 3: Terms & Conditions -->
+        <div class="form-section" id="step3">
+            <div class="section-title">📜 Terms & Conditions</div>
+
+            <div class="tnc-scroll">
+                <div class="tnc-section">
+                    <h3>Service Period</h3>
+                    <ul>
+                        <li>The service will remain active for <strong>45 days</strong> from enrollment date</li>
+                        <li>No refunds for unused days within the service period</li>
+                    </ul>
+                </div>
+
+                <div class="tnc-section">
+                    <h3>Voluntary Participation</h3>
+                    <ul>
+                        <li>Enrollment is <strong>entirely voluntary</strong> and at your own discretion</li>
+                        <li>Payment is made <strong>without any compulsion</strong> from ViewsofKovai</li>
+                    </ul>
+                </div>
+
+                <div class="tnc-section">
+                    <h3>No Guarantee of Results</h3>
+                    <ul>
+                        <li>We do <strong>NOT guarantee</strong> job placement or interview success</li>
+                        <li>Career success depends on market conditions, your qualifications, and effort</li>
+                        <li>Our service is advisory in nature</li>
+                    </ul>
+                </div>
+
+                <div class="tnc-section">
+                    <h3>Refund Policy</h3>
+                    <ul>
+                        <li><strong>Non-refundable</strong> after enrollment except if service not provided within 7 days</li>
+                        <li>No refunds for change of mind or inability to attend sessions</li>
+                    </ul>
+                </div>
+
+                <div class="tnc-section">
+                    <h3>Your Responsibilities</h3>
+                    <ul>
+                        <li>Provide accurate information</li>
+                        <li>Actively participate in sessions</li>
+                        <li>Give 24 hours notice for rescheduling</li>
+                        <li>Maintain professional conduct</li>
+                    </ul>
+                </div>
+
+                <div class="tnc-section">
+                    <h3>Confidentiality</h3>
+                    <ul>
+                        <li>Your personal information will be kept confidential</li>
+                        <li>Information used solely for providing the service</li>
+                    </ul>
+                </div>
+
+                <div class="tnc-section">
+                    <h3>Governing Law</h3>
+                    <ul>
+                        <li>Terms governed by laws of India</li>
+                        <li>Disputes subject to courts in Tamil Nadu</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="checkbox-group">
+                <label class="checkbox-label">
+                    <input type="checkbox" id="agreeTerms" required>
+                    <span>I have read and agree to the <strong>Terms & Conditions</strong> <span class="required">*</span></span>
+                </label>
+
+                <label class="checkbox-label">
+                    <input type="checkbox" id="agreeVoluntary" required>
+                    <span>I confirm that my enrollment is <strong>entirely voluntary</strong> without any compulsion <span class="required">*</span></span>
+                </label>
+
+                <label class="checkbox-label">
+                    <input type="checkbox" id="agreeNoGuarantee" required>
+                    <span>I understand that there is <strong>NO guarantee of job placement</strong> or specific outcomes <span class="required">*</span></span>
+                </label>
+
+                <label class="checkbox-label">
+                    <input type="checkbox" id="agreeRefund" required>
+                    <span>I understand the payment is <strong>non-refundable</strong> except in specified circumstances <span class="required">*</span></span>
+                </label>
+            </div>
+
+            <div class="btn-group">
+                <button class="btn btn-secondary" onclick="prevStep(3)">← Back</button>
+                <button class="btn btn-primary" onclick="nextStep(3)">Next →</button>
+            </div>
+        </div>
+
+        <!-- Step 4: Digital Signature -->
+        <div class="form-section" id="step4">
+            <div class="section-title">✍️ Digital Signature</div>
+
+            <p style="margin-bottom: 20px; color: #666;">Please sign below to confirm your enrollment:</p>
+
+            <div class="signature-pad-container">
+                <canvas id="signaturePad" class="signature-pad"></canvas>
+                <div class="signature-buttons">
+                    <button type="button" class="sig-btn clear-btn" onclick="clearSignature()">🗑️ Clear Signature</button>
+                </div>
+                <p style="font-size: 14px; color: #666; margin-top: 10px;">✍️ Draw your signature above using mouse or touch</p>
+            </div>
+
+            <div class="info-box" style="margin-top: 20px;">
+                <strong>📧 Contact Information:</strong><br>
+                <strong>Instagram:</strong> <a href="https://www.instagram.com/viewsofkovaii" target="_blank" style="color: #e91e63;">@viewsofkovaii</a><br>
+                <strong>Region:</strong> Across Tamil Nadu
+            </div>
+
+            <div id="errorMessage" class="alert alert-error" style="display: none;"></div>
+
+            <div class="btn-group">
+                <button class="btn btn-secondary" onclick="prevStep(4)">← Back</button>
+                <button class="btn btn-primary" onclick="submitEnrollment()">Submit Enrollment ✓</button>
+            </div>
+        </div>
+
+        <!-- Success Screen -->
+        <div class="form-section" id="successScreen">
+            <div class="success-message">
+                <div class="success-icon">✅</div>
+                <h2>Enrollment Successful!</h2>
+                <p style="font-size: 18px; color: #666; margin: 20px 0;">Thank you for enrolling in our Career Guidance Program</p>
+
+                <div class="enrollment-details">
+                    <p><strong>Enrollment ID:</strong> <span id="displayEnrollmentId"></span></p>
+                    <p><strong>Name:</strong> <span id="displayName"></span></p>
+                    <p><strong>Email:</strong> <span id="displayEmail"></span></p>
+                    <p><strong>Phone:</strong> <span id="displayPhone"></span></p>
+                    <p><strong>Service Period:</strong> 45 Days</p>
+                    <p><strong>Amount Paid:</strong> ₹699</p>
+                    <p><strong>Enrollment Date:</strong> <span id="displayDate"></span></p>
+                </div>
+
+                <div class="info-box">
+                    <strong>📌 Next Steps:</strong><br>
+                    1. You will receive a confirmation email shortly<br>
+                    2. Our team will contact you within 24 hours to schedule your first session<br>
+                    3. Save your Enrollment ID for future reference<br>
+                    4. Connect with us on Instagram: <a href="https://www.instagram.com/viewsofkovaii" target="_blank" style="color: #e91e63;">@viewsofkovaii</a>
+                </div>
+
+                <button class="download-btn" onclick="downloadReceipt()">📄 Download Enrollment Receipt</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Progress tracking
+        let currentStep = 1;
+        const totalSteps = 4;
+
+        // Signature pad setup
+        const canvas = document.getElementById('signaturePad');
+        const ctx = canvas.getContext('2d');
+        let isDrawing = false;
+        let lastX = 0;
+        let lastY = 0;
+
+        function resizeCanvas() {
+            const rect = canvas.getBoundingClientRect();
+            canvas.width = rect.width;
+            canvas.height = rect.height;
+        }
+        resizeCanvas();
+        window.addEventListener('resize', resizeCanvas);
+
+        // Mouse events
+        canvas.addEventListener('mousedown', startDrawing);
+        canvas.addEventListener('mousemove', draw);
+        canvas.addEventListener('mouseup', stopDrawing);
+        canvas.addEventListener('mouseout', stopDrawing);
+
+        // Touch events
+        canvas.addEventListener('touchstart', handleTouchStart);
+        canvas.addEventListener('touchmove', handleTouchMove);
+        canvas.addEventListener('touchend', stopDrawing);
+
+        function startDrawing(e) {
+            isDrawing = true;
+            const rect = canvas.getBoundingClientRect();
+            lastX = e.clientX - rect.left;
+            lastY = e.clientY - rect.top;
+        }
+
+        function draw(e) {
+            if (!isDrawing) return;
+            const rect = canvas.getBoundingClientRect();
+            const currentX = e.clientX - rect.left;
+            const currentY = e.clientY - rect.top;
+
+            ctx.strokeStyle = '#000';
+            ctx.lineWidth = 2;
+            ctx.lineCap = 'round';
+            ctx.lineJoin = 'round';
+
+            ctx.beginPath();
+            ctx.moveTo(lastX, lastY);
+            ctx.lineTo(currentX, currentY);
+            ctx.stroke();
+
+            lastX = currentX;
+            lastY = currentY;
+        }
+
+        function stopDrawing() {
+            isDrawing = false;
+        }
+
+        function handleTouchStart(e) {
+            e.preventDefault();
+            const touch = e.touches[0];
+            const rect = canvas.getBoundingClientRect();
+            lastX = touch.clientX - rect.left;
+            lastY = touch.clientY - rect.top;
+            isDrawing = true;
+        }
+
+        function handleTouchMove(e) {
+            e.preventDefault();
+            if (!isDrawing) return;
+            const touch = e.touches[0];
+            const rect = canvas.getBoundingClientRect();
+            const currentX = touch.clientX - rect.left;
+            const currentY = touch.clientY - rect.top;
+
+            ctx.strokeStyle = '#000';
+            ctx.lineWidth = 2;
+            ctx.lineCap = 'round';
+            ctx.lineJoin = 'round';
+
+            ctx.beginPath();
+            ctx.moveTo(lastX, lastY);
+            ctx.lineTo(currentX, currentY);
+            ctx.stroke();
+
+            lastX = currentX;
+            lastY = currentY;
+        }
+
+        function clearSignature() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+        }
+
+        function isCanvasEmpty() {
+            const imageData = ctx.getImageData(0, 0, canvas.width, canvas.height);
+            const pixels = imageData.data;
+            for (let i = 0; i < pixels.length; i += 4) {
+                if (pixels[i + 3] !== 0) return false;
+            }
+            return true;
+        }
+
+        // Navigation functions
+        function updateProgress() {
+            const progress = (currentStep / totalSteps) * 100;
+            document.getElementById('progressBar').style.width = progress + '%';
+            document.getElementById('stepIndicator').textContent = `Step ${currentStep} of ${totalSteps}`;
+        }
+
+        function nextStep(step) {
+            if (validateStep(step)) {
+                document.getElementById('step' + step).classList.remove('active');
+                currentStep = step + 1;
+                document.getElementById('step' + currentStep).classList.add('active');
+                updateProgress();
+                window.scrollTo(0, 0);
+            }
+        }
+
+        function prevStep(step) {
+            document.getElementById('step' + step).classList.remove('active');
+            currentStep = step - 1;
+            document.getElementById('step' + currentStep).classList.add('active');
+            updateProgress();
+            window.scrollTo(0, 0);
+        }
+
+        function validateStep(step) {
+            const errorMsg = document.getElementById('errorMessage');
+            errorMsg.style.display = 'none';
+
+            if (step === 1) {
+                const fullName = document.getElementById('fullName').value.trim();
+                const email = document.getElementById('email').value.trim();
+                const phone = document.getElementById('phone').value.trim();
+                const location = document.getElementById('location').value.trim();
+                const qualification = document.getElementById('qualification').value;
+
+                if (!fullName || !email || !phone || !location || !qualification) {
+                    alert('Please fill all required fields');
+                    return false;
+                }
+
+                if (!email.includes('@')) {
+                    alert('Please enter a valid email address');
+                    return false;
+                }
+
+                return true;
+            }
+
+            if (step === 2) {
+                const employmentStatus = document.getElementById('employmentStatus').value;
+                const fieldOfInterest = document.getElementById('fieldOfInterest').value.trim();
+                const careerGoals = document.getElementById('careerGoals').value.trim();
+
+                if (!employmentStatus || !fieldOfInterest || !careerGoals) {
+                    alert('Please fill all required fields');
+                    return false;
+                }
+
+                return true;
+            }
+
+            if (step === 3) {
+                const agreeTerms = document.getElementById('agreeTerms').checked;
+                const agreeVoluntary = document.getElementById('agreeVoluntary').checked;
+                const agreeNoGuarantee = document.getElementById('agreeNoGuarantee').checked;
+                const agreeRefund = document.getElementById('agreeRefund').checked;
+
+                if (!agreeTerms || !agreeVoluntary || !agreeNoGuarantee || !agreeRefund) {
+                    alert('Please agree to all terms and conditions to proceed');
+                    return false;
+                }
+
+                return true;
+            }
+
+            return true;
+        }
+
+        async function submitEnrollment() {
+            const errorMsg = document.getElementById('errorMessage');
+            errorMsg.style.display = 'none';
+
+            // Validate signature
+            if (isCanvasEmpty()) {
+                errorMsg.textContent = '⚠️ Please draw your signature before submitting';
+                errorMsg.style.display = 'block';
+                return;
+            }
+
+            // Collect all data
+            const enrollmentData = {
+                enrollmentId: 'VK' + Date.now(),
+                enrollmentDate: new Date().toLocaleDateString('en-IN'),
+                enrollmentTime: new Date().toLocaleTimeString('en-IN'),
+                fullName: document.getElementById('fullName').value.trim(),
+                email: document.getElementById('email').value.trim(),
+                phone: document.getElementById('phone').value.trim(),
+                location: document.getElementById('location').value.trim(),
+                qualification: document.getElementById('qualification').value,
+                employmentStatus: document.getElementById('employmentStatus').value,
+                fieldOfInterest: document.getElementById('fieldOfInterest').value.trim(),
+                careerGoals: document.getElementById('careerGoals').value.trim(),
+                signature: canvas.toDataURL(),
+                serviceFee: '₹699',
+                servicePeriod: '45 Days'
+            };
+
+            // Save to storage
+            try {
+                await saveEnrollment(enrollmentData);
+                
+                // Show success screen
+                document.getElementById('step4').classList.remove('active');
+                document.getElementById('successScreen').classList.add('active');
+                
+                // Display enrollment details
+                document.getElementById('displayEnrollmentId').textContent = enrollmentData.enrollmentId;
+                document.getElementById('displayName').textContent = enrollmentData.fullName;
+                document.getElementById('displayEmail').textContent = enrollmentData.email;
+                document.getElementById('displayPhone').textContent = enrollmentData.phone;
+                document.getElementById('displayDate').textContent = enrollmentData.enrollmentDate;
+                
+                window.scrollTo(0, 0);
+            } catch (error) {
+                errorMsg.textContent = '⚠️ Error submitting enrollment. Please try again.';
+                errorMsg.style.display = 'block';
+                console.error('Enrollment error:', error);
+            }
+        }
+
+        async function saveEnrollment(data) {
+            // Save to persistent storage
+            try {
+                await window.storage.set(
+                    `enrollment:${data.enrollmentId}`,
+                    JSON.stringify(data),
+                    true // shared = true so admin can see all enrollments
+                );
+                
+                // Also add to enrollment list
+                const listKey = 'enrollment-list';
+                let enrollmentList = [];
+                
+                try {
+                    const listData = await window.storage.get(listKey, true);
+                    if (listData && listData.value) {
+                        enrollmentList = JSON.parse(listData.value);
+                    }
+                } catch (e) {
+                    // List doesn't exist yet, start fresh
+                }
+                
+                enrollmentList.push({
+                    id: data.enrollmentId,
+                    name: data.fullName,
+                    email: data.email,
+                    phone: data.phone,
+                    date: data.enrollmentDate,
+                    time: data.enrollmentTime
+                });
+                
+                await window.storage.set(listKey, JSON.stringify(enrollmentList), true);
+                
+                return true;
+            } catch (error) {
+                console.error('Storage error:', error);
+                // Fallback to localStorage if storage API fails
+                localStorage.setItem(`enrollment_${data.enrollmentId}`, JSON.stringify(data));
+                return true;
+            }
+        }
+
+        function downloadReceipt() {
+            window.print();
+        }
+
+        // Initialize
+        updateProgress();
+    </script>
+</body>
+</html>
